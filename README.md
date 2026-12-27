@@ -24,3 +24,15 @@ A CPU-friendly, API-key-free foundation for the Applied AI and Machine Learning 
    ```
 
 The generator writes `candidates.jsonl`, `jobs.jsonl`, and `applications.jsonl` under `data/synthetic/`. Generated files are ignored by Git; rerunning with the same seed produces byte-identical contents. It uses only Python's standard library and does not require API credentials. `.env.example` contains placeholders only.
+
+## Normalize skills
+
+`data/taxonomy.json` maps raw aliases to canonical skills. Extract skills from resume text with:
+
+```python
+from matcher.taxonomy.normalizer import extract_skills
+
+extract_skills("NodeJS, Vue 3, C++, sklearn")
+```
+
+The result contains sorted unique `canonical_skills` and the exact, unique raw strings in `matched_aliases`. Matching is case-insensitive and token-boundary-aware to avoid substring false positives such as matching Go in “Google”.
